@@ -19,7 +19,7 @@
 
 ## 直すきっかけ
 
-次のどれかをしたら、ページの該当する節を直します。
+次のどれかをしたら、ページの該当する節と、この文書の「節ごとの根拠」の該当する行を直します。
 
 - 外部サービス・SDK を足す・替える・外す（「本アプリが利用する第三者サービス」の囲みと、「第三者への提供」のリンク）
 - Analytics のイベント・パラメータで、新しい種類の情報を送る（「情報の収集と利用」の例。例：#362 の共有先のアプリ）
@@ -28,13 +28,13 @@
 - 削除の依頼で添えてもらう利用者 ID の見出し・場所を変える・外す（`strings.xml` の `settings_user_id`・`settings_installation_id`、`settings/SettingsScreen.kt` の `AppInfoSection`）。直すのは「データの保存期間と削除」の頼み方と「オプトアウト権」の最後の1文。特定商取引法に基づく表記も同じ見出しで案内しているので、`.agents/play-billing.md` の「次を変えたら、ページも直してください」も見る。ほかに案内している先（AI 素材のエラー文・`functions/README.md`）は `.agents/firebase-auth-app-check.md` の「利用者の ID を画面に出す」
 - 問い合わせのメールの使い道・保存のしかた・受け取る受信箱を変える（「お問い合わせ」の2段落目）
 - Remote Config で配る値の種類を足す（「本アプリが利用する第三者サービス」の Firebase Remote Config の行。`.agents/remote-config.md` の「初めて公開する前に」も同じ確認）
-- まだ提供していない機能を提供し始める（AI素材なら Remote Config のキー `ai_material_enabled` で入口を開ける。キーの定義と開ける前の確認は、`.agents/remote-config.md` と `functions/README.md` の「入口を初めて開ける前に」）。その前に「今後のアップデートで提供する予定」の文（`git grep 今後のアップデート` で出る）を消し、消した版が2か所とも（Pages は `master` から、Hosting は `firebase deploy` で）公開されてから開けます。`release/vX.Y.Z` で消しても `master` に入るのは公開の24時間後なので、それより先に開けるときは「公開のしかた」の `master` 向けの PR で消します。機能を出さないと決めたときは、その機能の記述をページからすべて消します。AI素材なら `git grep -n -e AI素材 -e '利用者 ID' -e 回数券 web/public/privacy-policy.html` で洗い出し（端末のバックアップの項は `allowBackup` のために要るので、AI素材の利用者 ID の部分だけ消す）、「第三者への提供」のリンクのうち AI素材の分（Gemini・Play 請求サービス・Firebase の Authentication 以降・Discord。grep には出ない）と、このファイルの AI素材の箇条と「節ごとの根拠」も消します
+- まだ提供していない機能を提供し始める（AI素材なら Remote Config のキー `ai_material_enabled` で入口を開ける。キーの定義と開ける前の確認は、`.agents/remote-config.md` と `functions/README.md` の「入口を初めて開ける前に」）。その前に「今後のアップデートで提供する予定」の文（`git grep 今後のアップデート` で出る）を消し、消した版が2か所とも（Pages は `master` から、Hosting は `firebase deploy` で）公開されてから開けます。`release/vX.Y.Z` で消しても `master` に入るのは公開の24時間後なので、それより先に開けるときは「公開のしかた」の `master` 向けの PR で消します。機能を出さないと決めたときは、その機能の記述をページからすべて消します。AI素材なら `git grep -n -e AI素材 -e '利用者 ID' -e 回数券 web/public/privacy-policy.html` で洗い出し（端末のバックアップの項は `allowBackup` のために要るので、AI素材の利用者 ID の部分だけ消す）、「第三者への提供」のリンクのうち AI素材の分（Gemini・Play 請求サービス・Firebase の Authentication 以降・Discord。grep には出ない）と、このファイルの AI素材の箇条と、「節ごとの根拠」の AI素材の行（バックアップの行は利用者 ID の部分）も消します
 
 あわせて Play Console のデータセーフティの申告も見直します。申告は Play Console の権限がある人がします。
 
-## 節ごとの根拠（2026-11 時点）
+## 節ごとの根拠
 
-この表は、AI素材のコードが `release/vX.Y.Z` に入る前に `feature/348-ai-material-billing-server`（#391）の c2d987c で確かめました（設定画面の「利用者 ID」と問い合わせのメールの2行は、#416 で `release/v2.13.0` の 2003880 で、回数の行の `lastRequest` は #387 で `feature/387-redo-same-request` の 2afa585 で、Google Play の行は #428 で `feature/428-update-prompt` の 737f7ce で、Firebase In-App Messaging の行は #428 で `feature/428-in-app-messaging` の e70aae3 で、Firebase Cloud Messaging の行は #429 で `feature/429-push-notifications` の 1fde8e8 で確かめました）。AI素材のコードは `release/v2.13.0` に入ったので、`master` に入る前に表を見直し（#398）、この段落は消します。
+ページの記述ごとに、そう書ける根拠を並べます。コードの根拠は `release/v2.13.0` の dc7f424 で行ごとに確かめ、そのあと #442・#448 で足した・直した行と、表が指すファイルがそこまでの差分で変わっていないことを、bd4bc89 で確かめました（#398・#458）。外部のページは、行に書いた日に確かめたものです。行を足す・直すときは、その行の根拠の末尾に、コードなら確かめたコミットと Issue（例：「`release/vX.Y.Z` の abc1234 で確認、#NNN」）を、外部のページなら確かめた日を書きます。全部の行を見直したときにだけ、この段落の2つのコミットを見直した1つのコミットに書き替え、行ごとのコミットの書き足しを消します。
 
 | ページの記述 | 根拠 |
 |---|---|
@@ -46,7 +46,7 @@
 | 回数（無料の1回、回数券の残りと期限）と、最後に回数を使った頼み（番号・日時・作れたか・作り直した回数） | `functions/src/quota.ts`（`lastRequest` は #387 の作り直し。`functions/README.md` の「作り直し」） |
 | App Check は素材を作る・回数券を買う・報告するとき | `functions/src/index.ts` の `enforceAppCheck: true` |
 | 利用者 ID は AI素材の機能を初めて使うときに作る。作るとき IP アドレスが Firebase に記録される | `app/src/main/java/com/fansauchiwa/data/repository/AuthRepository.kt`（使うときに `signInAnonymously`）、[Firebase のデータの開示](https://firebase.google.com/docs/android/play-data-disclosure)（2026-10-16 に確認） |
-| Gemini は有料の契約で、送った内容は学習に使われない | `functions/src/index.ts` の `GEMINI_API_KEY` のコメント、[Gemini API 追加利用規約](https://ai.google.dev/gemini-api/terms)の有料サービスの項。無料枠のキーにすると、この記述と食い違う |
+| Gemini は有料の契約で、送った内容は学習に使われない | `functions/src/index.ts` の `GEMINI_API_KEY` のコメント、[Gemini API 追加利用規約](https://ai.google.dev/gemini-api/terms)の有料サービスの項（2026-11-28 に確認。有料では、プロンプトと回答を製品の改善に使わず、不正利用の検出のためだけに限られた期間記録する。Google 検索・Google マップによるグラウンディングは30日保存の別の決まりがあり、`functions/src` では使っていない）。無料枠のキーにすると、この記述と食い違う |
 | Google Play のアプリ内レビュー・アプリ内アップデートを、レビューの受け付けと新しい版の確認・更新に使う | `gradle/libs.versions.toml` の `review-ktx`（#243）・`app-update-ktx`（#428）。扱うデータは Google の [In-App Updates](https://developer.android.com/guide/playcore/in-app-updates) と [In-App Review](https://developer.android.com/guide/playcore/in-app-review) の「Data safety」の節（2026-11-24 に確認）。更新は端末の情報・アプリの版・入っているモジュールの一覧を、新しい版の有無と大きさを調べるために使い、第三者に渡さない。レビューは入力した評価と文章を Play ストアのレビューに使う |
 | Firebase In-App Messaging で、アプリの中にお知らせを出す。表示・タップ・閉じる操作の記録と Firebase のインストール ID を使う | `gradle/libs.versions.toml` の `firebase-inappmessaging-display`（#428）、`.agents/in-app-messaging.md`。扱うデータは [Firebase のデータの開示](https://firebase.google.com/docs/android/play-data-disclosure)の In-App Messaging の節（2026-11-24 に確認）：メッセージの表示・クリック・閉じたの記録（Analytics 経由で送る）とインストール ID、送るときは HTTPS で暗号化。ユーザー プロパティでの出し分けにも使える |
 | Firebase Cloud Messaging をお知らせの通知に使い、端末ごとの登録トークンを送り先にする | `gradle/libs.versions.toml` の `firebase-messaging`（#429）。トピック `all` の購読は `FansaUchiwaApplication`、送り方は `.agents/push-notifications.md`。FCM が自動で集めるのはアプリの版・Firebase のユーザー エージェント・Firebase installations の ID（[Firebase のデータの開示](https://firebase.google.com/docs/android/play-data-disclosure)、2026-11-25 に確認）。データセーフティの申告の見直しは #398 |
