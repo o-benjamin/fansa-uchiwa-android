@@ -34,7 +34,7 @@
 
 ## 節ごとの根拠
 
-ページの記述ごとに、そう書ける根拠を並べます。コードの根拠は `release/v2.13.0` の dc7f424 で行ごとに確かめ、そのあと #442・#448 で足した・直した行と、表が指すファイルがそこまでの差分で変わっていないことを、bd4bc89 で確かめました（#398・#458）。外部のページは、行に書いた日に確かめたものです。行を足す・直すときは、その行の根拠の末尾に確かめたコミットと Issue を書きます（例：「`release/vX.Y.Z` の abc1234 で確認、#NNN」）。全部の行を見直したときにだけ、この段落のコミットを替え、行ごとの書き足しを消します。
+ページの記述ごとに、そう書ける根拠を並べます。コードの根拠は `release/v2.13.0` の dc7f424 で行ごとに確かめ、そのあと #442・#448 で足した・直した行と、表が指すファイルがそこまでの差分で変わっていないことを、bd4bc89 で確かめました（#398・#458）。外部のページは、行に書いた日に確かめたものです。行を足す・直すときは、その行の根拠の末尾に、コードなら確かめたコミットと Issue（例：「`release/vX.Y.Z` の abc1234 で確認、#NNN」）を、外部のページなら確かめた日を書きます。全部の行を見直したときにだけ、この段落の2つのコミットを見直した1つのコミットに書き替え、行ごとのコミットの書き足しを消します。
 
 | ページの記述 | 根拠 |
 |---|---|
@@ -46,7 +46,7 @@
 | 回数（無料の1回、回数券の残りと期限）と、最後に回数を使った頼み（番号・日時・作れたか・作り直した回数） | `functions/src/quota.ts`（`lastRequest` は #387 の作り直し。`functions/README.md` の「作り直し」） |
 | App Check は素材を作る・回数券を買う・報告するとき | `functions/src/index.ts` の `enforceAppCheck: true` |
 | 利用者 ID は AI素材の機能を初めて使うときに作る。作るとき IP アドレスが Firebase に記録される | `app/src/main/java/com/fansauchiwa/data/repository/AuthRepository.kt`（使うときに `signInAnonymously`）、[Firebase のデータの開示](https://firebase.google.com/docs/android/play-data-disclosure)（2026-10-16 に確認） |
-| Gemini は有料の契約で、送った内容は学習に使われない | `functions/src/index.ts` の `GEMINI_API_KEY` のコメント、[Gemini API 追加利用規約](https://ai.google.dev/gemini-api/terms)の有料サービスの項。無料枠のキーにすると、この記述と食い違う |
+| Gemini は有料の契約で、送った内容は学習に使われない | `functions/src/index.ts` の `GEMINI_API_KEY` のコメント、[Gemini API 追加利用規約](https://ai.google.dev/gemini-api/terms)の有料サービスの項（2026-11-28 に確認。有料では、プロンプトと回答を製品の改善に使わず、不正利用の検出のためだけに限られた期間記録する。Google 検索・Google マップによるグラウンディングは30日保存の別の決まりがあり、`functions/src` では使っていない）。無料枠のキーにすると、この記述と食い違う |
 | Google Play のアプリ内レビュー・アプリ内アップデートを、レビューの受け付けと新しい版の確認・更新に使う | `gradle/libs.versions.toml` の `review-ktx`（#243）・`app-update-ktx`（#428）。扱うデータは Google の [In-App Updates](https://developer.android.com/guide/playcore/in-app-updates) と [In-App Review](https://developer.android.com/guide/playcore/in-app-review) の「Data safety」の節（2026-11-24 に確認）。更新は端末の情報・アプリの版・入っているモジュールの一覧を、新しい版の有無と大きさを調べるために使い、第三者に渡さない。レビューは入力した評価と文章を Play ストアのレビューに使う |
 | Firebase In-App Messaging で、アプリの中にお知らせを出す。表示・タップ・閉じる操作の記録と Firebase のインストール ID を使う | `gradle/libs.versions.toml` の `firebase-inappmessaging-display`（#428）、`.agents/in-app-messaging.md`。扱うデータは [Firebase のデータの開示](https://firebase.google.com/docs/android/play-data-disclosure)の In-App Messaging の節（2026-11-24 に確認）：メッセージの表示・クリック・閉じたの記録（Analytics 経由で送る）とインストール ID、送るときは HTTPS で暗号化。ユーザー プロパティでの出し分けにも使える |
 | Firebase Cloud Messaging をお知らせの通知に使い、端末ごとの登録トークンを送り先にする | `gradle/libs.versions.toml` の `firebase-messaging`（#429）。トピック `all` の購読は `FansaUchiwaApplication`、送り方は `.agents/push-notifications.md`。FCM が自動で集めるのはアプリの版・Firebase のユーザー エージェント・Firebase installations の ID（[Firebase のデータの開示](https://firebase.google.com/docs/android/play-data-disclosure)、2026-11-25 に確認）。データセーフティの申告の見直しは #398 |
