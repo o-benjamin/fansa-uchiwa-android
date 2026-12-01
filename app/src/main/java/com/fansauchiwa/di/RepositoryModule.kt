@@ -18,6 +18,16 @@ import com.fansauchiwa.data.repository.AdMobRepository
 import com.fansauchiwa.data.repository.AdMobRepositoryImpl
 import com.fansauchiwa.data.repository.AffiliateRepository
 import com.fansauchiwa.data.repository.AffiliateRepositoryImpl
+import com.fansauchiwa.data.repository.AiMaterialRepository
+import com.fansauchiwa.data.repository.AiMaterialRepositoryImpl
+import com.fansauchiwa.data.repository.AppInfoRepository
+import com.fansauchiwa.data.repository.AppInfoRepositoryImpl
+import com.fansauchiwa.data.repository.AppUpdateRepository
+import com.fansauchiwa.data.repository.AppUpdateRepositoryImpl
+import com.fansauchiwa.data.repository.InAppMessagingRepository
+import com.fansauchiwa.data.repository.InAppMessagingRepositoryImpl
+import com.fansauchiwa.data.repository.AuthRepository
+import com.fansauchiwa.data.repository.AuthRepositoryImpl
 import com.fansauchiwa.data.repository.CrashReportingRepository
 import com.fansauchiwa.data.repository.CrashReportingRepositoryImpl
 import com.fansauchiwa.data.repository.DailyPromptRepository
@@ -31,6 +41,10 @@ import com.fansauchiwa.data.repository.EventRepository
 import com.fansauchiwa.data.repository.EventRepositoryImpl
 import com.fansauchiwa.data.repository.InAppReviewRepository
 import com.fansauchiwa.data.repository.InAppReviewRepositoryImpl
+import com.fansauchiwa.data.repository.NotificationPermissionRepository
+import com.fansauchiwa.data.repository.NotificationPermissionRepositoryImpl
+import com.fansauchiwa.data.repository.PushMessagingRepository
+import com.fansauchiwa.data.repository.PushMessagingRepositoryImpl
 import com.fansauchiwa.data.repository.LocalDatabaseRepository
 import com.fansauchiwa.data.repository.LocalDatabaseRepositoryImpl
 import com.fansauchiwa.data.repository.LocalImageRepository
@@ -40,6 +54,8 @@ import com.fansauchiwa.data.repository.MasterpieceRepositoryImpl
 import com.fansauchiwa.data.repository.SettingsRepository
 import com.fansauchiwa.data.repository.SettingsRepositoryImpl
 import com.fansauchiwa.data.repository.TemplateRepository
+import com.fansauchiwa.data.repository.TicketPurchaseRepository
+import com.fansauchiwa.data.repository.TicketPurchaseRepositoryImpl
 import com.fansauchiwa.data.source.FansaUchiwaDao
 import com.fansauchiwa.data.source.FansaUchiwaDatabase
 import dagger.Binds
@@ -109,9 +125,40 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindAppInfoRepository(
+        impl: AppInfoRepositoryImpl
+    ): AppInfoRepository
+
+    @Binds
+    @Singleton
     abstract fun bindInAppReviewRepository(
         impl: InAppReviewRepositoryImpl
     ): InAppReviewRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNotificationPermissionRepository(
+        impl: NotificationPermissionRepositoryImpl
+    ): NotificationPermissionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPushMessagingRepository(
+        impl: PushMessagingRepositoryImpl
+    ): PushMessagingRepository
+
+    // 起動ごとに1回だけ案内するための状態を持つので、Singleton にする
+    @Binds
+    @Singleton
+    abstract fun bindAppUpdateRepository(
+        impl: AppUpdateRepositoryImpl
+    ): AppUpdateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindInAppMessagingRepository(
+        impl: InAppMessagingRepositoryImpl
+    ): InAppMessagingRepository
 
     @Binds
     @Singleton
@@ -130,6 +177,24 @@ abstract class RepositoryModule {
     abstract fun bindAffiliateRepository(
         impl: AffiliateRepositoryImpl
     ): AffiliateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAuthRepository(
+        impl: AuthRepositoryImpl
+    ): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAiMaterialRepository(
+        impl: AiMaterialRepositoryImpl
+    ): AiMaterialRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTicketPurchaseRepository(
+        impl: TicketPurchaseRepositoryImpl
+    ): TicketPurchaseRepository
 
     @Binds
     @Singleton

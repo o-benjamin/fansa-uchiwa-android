@@ -21,6 +21,7 @@ object AnalyticsScreens {
     const val PREVIEW_SCREEN = "preview_screen"
     const val IMAGE_PREVIEW_SCREEN = "image_preview_screen"
     const val EVENT_TIMELINE_SCREEN = "event_timeline_screen"
+    const val AI_MATERIAL_SCREEN = "ai_material_screen"
 }
 
 /**
@@ -35,9 +36,15 @@ object AnalyticsActions {
     const val TAP_HOME_ITEM_DUPLICATE = "tap_home_item_duplicate"
     const val TAP_HOME_TEMPLATE = "tap_home_template"
 
-    // ホームの「今日のお題」のカード（#360）。カードが出た・「このお題で作る」を押した。パラメータは DailyPromptAnalyticsParams
+    // ホームの「今日のお題」のカード（#360）。カードが出た・「このお題で作る」か「AIで素材を作る」を押した（どちらも同じうちわを開く。
+    // 「AIで素材を作る」だけの数は TAP_AI_MATERIAL_ENTRY）。TAP_DAILY_PROMPT は、アプリ内メッセージ（#428）のボタン
+    // （行き先 daily_prompt・ai_material のどちらも）から開いたときにも `source=in_app_message` を付けて送る。パラメータは DailyPromptAnalyticsParams
     const val VIEW_DAILY_PROMPT = "view_daily_prompt"
     const val TAP_DAILY_PROMPT = "tap_daily_prompt"
+
+    // AI素材の入口（#340）。お題のカードの副ボタン「AIで素材を作る」と、アプリ内メッセージ（#428）の行き先 ai_material のボタン
+    // （`source=in_app_message` を付ける）。パラメータは DailyPromptAnalyticsParams
+    const val TAP_AI_MATERIAL_ENTRY = "tap_ai_material_entry"
 
     const val TAP_EDIT_BACK = "tap_edit_back"
     const val TAP_EDIT_BACK_DIALOG = "tap_edit_back_dialog"
@@ -66,6 +73,12 @@ object AnalyticsActions {
     const val BACKGROUND_REMOVAL_SUCCESS = "background_removal_success"
     const val BACKGROUND_REMOVAL_FAILURE = "background_removal_failure"
 
+    const val GENERATE_AI_MATERIAL = "generate_ai_material"
+    const val SAVE_AI_MATERIAL = "save_ai_material"
+    const val REPORT_AI_MATERIAL = "report_ai_material"
+    const val VIEW_AI_MATERIAL_PAYWALL = "view_ai_material_paywall"
+    const val PURCHASE_AI_MATERIAL = "purchase_ai_material"
+
     const val TAP_PREVIEW_EXPORT = "tap_preview_export"
     const val TAP_PREVIEW_SHARE = "tap_preview_share"
     const val TAP_PREVIEW_GO_HOME = "tap_preview_go_home"
@@ -87,8 +100,18 @@ object AnalyticsActions {
     const val REMINDER_SHOW = "reminder_show"
     const val REMINDER_TAP = "reminder_tap"
 
+    // お知らせのプッシュ通知を押して開いた（#429）。パラメータは PushAnalyticsParams
+    const val OPEN_FROM_PUSH = "open_from_push"
+
     // アプリ内レビュー依頼を試みた回数（#243）。Play の仕様上、実際に表示されたかはわからない
     const val IN_APP_REVIEW_REQUEST = "in_app_review_request"
+
+    // 更新の案内（#428）。どの案内かは UpdatePromptAnalyticsParams の source
+    const val VIEW_UPDATE_PROMPT = "view_update_prompt"
+    const val TAP_UPDATE_PROMPT = "tap_update_prompt"
+
+    // アプリ内メッセージ（Firebase In-App Messaging。#428）のボタン。行き先は InAppMessageAnalyticsParams の target
+    const val TAP_IN_APP_MESSAGE = "tap_in_app_message"
 
     const val AD_REWARD_SHOW = "ad_reward_show"
     const val AD_REWARD_COMPLETE = "ad_reward_complete"
