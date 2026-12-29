@@ -81,7 +81,7 @@ class MainActivity : ComponentActivity() {
                     LocalFontFamilyResolver provides fontFamilyResolver
                 ) {
                     // debug ビルドだけ、testTag を resource-id として出し、Maestro（.maestro/）から id で押せるようにする（#463）。
-                    // Maestro は debug でしか流さないので、配信版の画面の情報は変えない。
+                    // Maestro は debug でしか流さないので、配信版ではユーザー補助の情報に resource-id を出さない。
                     // Dialog・ModalBottomSheet・DropdownMenu は別のウィンドウなのでここからは届かない。中は文言で押す。
                     // propagateMinConstraints で、包む前と同じ（画面いっぱいの）制約を NavGraph に渡す
                     Box(

@@ -13,7 +13,7 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
 - takeScreenshot: 01-home
 
 # うちわを1つ作る：最初のテンプレート（左上）に名前を入れる。
-# ホームの下のバナーは今は折りたたみ式にしていない（collapsibleOncePerProcess を true にしている所がない）ので、広がって重なることはない
+# ホームの下のバナーは今は折りたたみ式にしていない（collapsibleOncePerProcess を true にしている所がない）ので、広がって左上のテンプレートに重なることはない
 - tapOn:
     id: template-preview-template_1
 - assertVisible: 名前を入力
@@ -37,7 +37,7 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
 - tapOn: 保存する
 # Reward granted・Close は AdMob のテスト用リワード広告の表示で、アプリの文言ではない（strings.xml にはない）。
 # 広告の秒読みが終わって報酬が付くと Reward granted が出て、Close で閉じられる。秒読みを待つので長めに待つ。
-# 広告が読めなかったときは、広告なしで保存成功まで進む。広告が出ているのにここで止まったら、hierarchy で今の表示を見る
+# 広告が読めなかったときは、広告なしで保存成功まで進む。広告が出ているのにここで止まったら、maestro hierarchy（.maestro/README.md の「書き方」）で今の表示を見る
 - extendedWaitUntil:
     visible: Reward granted|保存成功
     timeout: 60000
