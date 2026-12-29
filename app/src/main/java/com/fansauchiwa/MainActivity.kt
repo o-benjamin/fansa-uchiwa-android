@@ -6,10 +6,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.fansauchiwa.analytics.AnalyticsActions
@@ -76,7 +80,11 @@ class MainActivity : ComponentActivity() {
                     LocalHapticFeedbackEnabled provides isHapticEnabled,
                     LocalFontFamilyResolver provides fontFamilyResolver
                 ) {
-                    FansaUchiwaNavGraph()
+                    // testTag を resource-id として出し、Maestro（.maestro/）から id で押せるようにする（#463）。
+                    // Dialog は別のウィンドウなのでここからは届かない。ダイアログの中は文言で押す
+                    Box(Modifier.semantics { testTagsAsResourceId = true }) {
+                        FansaUchiwaNavGraph()
+                    }
                 }
             }
         }

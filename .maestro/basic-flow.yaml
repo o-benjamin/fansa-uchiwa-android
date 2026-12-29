@@ -1,0 +1,68 @@
+appId: com.fansauchiwa
+name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
+# debug ビルド（テスト広告）とエミュレータで流す。手順と注意は .maestro/README.md
+---
+# 毎回まっさらな状態から始める（初回だけ出る案内やお知らせの出る・出ないをそろえるため）
+# 権限は launchApp の既定ですべて許可される（通知の許可のダイアログは出ない）
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: テンプレートから作成
+    timeout: 20000
+# アプリ内のお知らせ（Firebase In-App Messaging）が出ていたら閉じる
+- runFlow:
+    when:
+      visible:
+        id: .*collapse_button
+    commands:
+      - tapOn:
+          id: .*collapse_button
+- takeScreenshot: 01-home
+
+# うちわを1つ作る：左上のテンプレートに名前を入れる
+- tapOn:
+    id: template-preview-template_1
+- assertVisible: 名前を入力
+- tapOn: 名前
+# inputText は ASCII だけを確実に打てるので、名前はローマ字にする
+- inputText: Taro
+- takeScreenshot: 02-name-dialog
+- tapOn: 決定
+- extendedWaitUntil:
+    visible: 完成
+    timeout: 15000
+- takeScreenshot: 03-edit
+
+# 保存する：デザインを保存 → 画像として保存（リワード広告のあと）
+- tapOn: 完成
+- extendedWaitUntil:
+    visible: デザインを保存しました！
+    timeout: 15000
+- takeScreenshot: 04-saved-design
+- tapOn: 画像として保存
+- tapOn: 保存する
+# テスト広告は閉じるボタンが出るまで待つ。広告が読めなかったときは広告なしで保存成功まで進む
+- extendedWaitUntil:
+    visible: Reward granted|保存成功
+    timeout: 60000
+- runFlow:
+    when:
+      visible: Reward granted
+    commands:
+      - tapOn: Close
+- extendedWaitUntil:
+    visible: 保存成功
+    timeout: 15000
+- takeScreenshot: 05-save-success
+- tapOn: OK
+
+# 設定画面を開く
+- extendedWaitUntil:
+    visible: テンプレートから作成
+    timeout: 15000
+- tapOn: 設定
+- extendedWaitUntil:
+    visible: アプリ設定
+    timeout: 10000
+- assertVisible: 触覚フィードバック
+- takeScreenshot: 06-settings
