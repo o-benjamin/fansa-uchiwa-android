@@ -1,0 +1,21 @@
+appId: com.fansauchiwa
+name: アプリ内のお知らせが出ていたら閉じる
+# ホームで押す前に呼ぶ部品（.maestro/README.md の「書き方」）。お知らせは Firebase In-App Messaging（FIAM）で、
+# 取得が遅れるとあとから出るので、ホームで押すたびに呼ぶ。
+# id は FIAM のライブラリのレイアウトのもので、リポジトリにはない（firebase-inappmessaging-display 22.0.2 で確かめた。上げたら確かめ直す）
+---
+# モーダル・画像の形式は × ボタン（collapse_button）で閉じる
+- runFlow:
+    when:
+      visible:
+        id: .*collapse_button
+    commands:
+      - tapOn:
+          id: .*collapse_button
+# カードの形式には × がないので、戻るで閉じる
+- runFlow:
+    when:
+      visible:
+        id: .*card_root
+    commands:
+      - back

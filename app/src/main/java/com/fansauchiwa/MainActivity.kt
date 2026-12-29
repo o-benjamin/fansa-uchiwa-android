@@ -80,9 +80,18 @@ class MainActivity : ComponentActivity() {
                     LocalHapticFeedbackEnabled provides isHapticEnabled,
                     LocalFontFamilyResolver provides fontFamilyResolver
                 ) {
-                    // testTag を resource-id として出し、Maestro（.maestro/）から id で押せるようにする（#463）。
-                    // Dialog は別のウィンドウなのでここからは届かない。ダイアログの中は文言で押す
-                    Box(Modifier.semantics { testTagsAsResourceId = true }) {
+                    // debug ビルドだけ、testTag を resource-id として出し、Maestro（.maestro/）から id で押せるようにする（#463）。
+                    // Maestro は debug でしか流さないので、配信版の画面の情報は変えない。
+                    // Dialog・ModalBottomSheet・DropdownMenu は別のウィンドウなのでここからは届かない。中は文言で押す。
+                    // propagateMinConstraints で、包む前と同じ（画面いっぱいの）制約を NavGraph に渡す
+                    Box(
+                        modifier = if (BuildConfig.DEBUG) {
+                            Modifier.semantics { testTagsAsResourceId = true }
+                        } else {
+                            Modifier
+                        },
+                        propagateMinConstraints = true
+                    ) {
                         FansaUchiwaNavGraph()
                     }
                 }
