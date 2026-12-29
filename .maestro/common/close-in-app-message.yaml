@@ -1,0 +1,23 @@
+appId: com.fansauchiwa
+name: アプリ内のお知らせが出ていたら閉じる
+# アプリ内のお知らせ（Firebase In-App Messaging、FIAM）が出ていたら閉じる部品。取得が遅れるとあとから出るので、
+# ホームで押す前に毎回呼ぶ（.maestro/README.md の「書き方」）。
+# id は FIAM のライブラリのレイアウトのもので、リポジトリにはない（firebase-inappmessaging-display 22.0.2 で確かめた。
+# Firebase BoM（gradle/libs.versions.toml の firebaseBom）を上げたら確かめ直す）。
+# バナーの形式は使わない決まり（.agents/in-app-messaging.md の「アプリの中の作り」）なので扱わない。使うことになったら banner_root も閉じる
+---
+# モーダル・画像の形式は × ボタン（collapse_button）で閉じる
+- runFlow:
+    when:
+      visible:
+        id: .*collapse_button
+    commands:
+      - tapOn:
+          id: .*collapse_button
+# カードの形式には × がないので、戻るで閉じる
+- runFlow:
+    when:
+      visible:
+        id: .*card_root
+    commands:
+      - back
