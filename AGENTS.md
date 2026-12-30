@@ -4,7 +4,7 @@ Jetpack Compose (Material 3) + MVVM / UDF の Android アプリ。Kotlin・ラ�
 
 ## 常に守るルール
 
-- 実装後の確認は、ユニットテストと Lint（`./gradlew testDebugUnitTest lintDebug`）を通してください（依存ライブラリを追加・更新したときは、R8 を通す `./gradlew :app:assembleBeta` も通してください。`.agents/r8.md`）。画面の動きが変わる変更では、さらに Maestro の流れを足すか直して、エミュレータと debug ビルドで流してください（`.maestro/README.md`）。PR 本文は `.github/pull_request_template.md` の節に沿って書き、流した結果は「確認したこと」に、流れでは確かめられないもの（`.maestro/README.md` の「人の確認に残すもの」）は「オーナーに動作確認してほしいこと」に操作と期待する結果を書いてください。
+- 実装後の確認は、ユニットテストと Lint（`./gradlew testDebugUnitTest lintDebug`）を通してください（依存ライブラリを追加・更新したときは、R8 を通す `./gradlew :app:assembleBeta` も通してください。`.agents/r8.md`）。画面の動きが変わる変更と依存ライブラリを追加・更新する変更では、さらに Maestro の流れを足すか直して、エミュレータと debug ビルドで流してください（`.maestro/README.md` の「いつ流すか」）。PR 本文は `.github/pull_request_template.md` の節に沿って書き、流した結果は「確認したこと」に、流れでは確かめられないもの（`.maestro/README.md` の「人の確認に残すもの」）は「オーナーに動作確認してほしいこと」に操作と期待する結果を書いてください。
 - コードは最新の Kotlin 記法（Trailing Lambdas 等）で書いてください。
 - 他ファイルのオブジェクトを `com.fansauchiwa~` から始まる完全修飾名で書かず、import してください。
 - class / interface / object / enum class / data class は原則1ファイルに1つだけ定義してください。
@@ -33,8 +33,8 @@ Jetpack Compose (Material 3) + MVVM / UDF の Android アプリ。Kotlin・ラ�
 | プッシュ通知（お知らせ）を送る・通知の許可を聞く場面を変える・通知チャンネルやトピックを扱う、通知を足す、アプリの持ち主が変わる | `.agents/push-notifications.md` |
 | コミットメッセージを作成する | `.agents/commit-message.md` |
 | サーバー（`functions/` の Cloud Functions）を作成・変更する、出す・止める、Secret を入れ替える | `functions/README.md` |
-| 画面の動きが変わる変更を確かめる（Maestro の流れを流す・足す・直す）、流れが通る画面の文言・`testTag`・テンプレートの id を変える、Firebase In-App Messaging のライブラリを上げる | `.maestro/README.md` |
-| Android の API を調べる（`android docs search`）、流れでは原因が分からない不具合をアプリを手で動かして調べる | `.agents/android-cli.md` |
+| 画面の動きが変わる変更を確かめる（Maestro の流れを流す・足す・直す）、流れが操作する画面の文言・`testTag`・テンプレートの id を変える、依存ライブラリ（Firebase BoM・`play-services-ads` など）を追加・更新する | `.maestro/README.md` |
+| Android の API を調べる（`android docs search`）、エミュレータを起動する、流れでは原因が分からない不具合をアプリを手で動かして調べる | `.agents/android-cli.md` |
 
 ## ルールの追加方法
 

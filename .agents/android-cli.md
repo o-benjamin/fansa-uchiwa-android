@@ -1,8 +1,8 @@
 # Android CLI（API の調べ方と、アプリを手で動かす手順）
 
-Android CLI（`android` コマンド）の使い方。ふだん使うのは「実装の前」の API の調べ方だけ。
+Android CLI（`android` コマンド）の使い方。ふだん使うのは「実装の前」の API の調べ方と、Maestro の流れを流す前のエミュレータの起動（`.maestro/README.md` の「流し方」）。
 
-画面の動きが変わる変更の動作確認は、Maestro の流れで行う（`.maestro/README.md`）。ここの「アプリを手で動かすとき」は、流れが落ちてもコードと Maestro の出力だけでは原因が分からない不具合を調べるときと、新しい流れを書く前に画面の要素を確かめるときに使う。
+画面の動きが変わる変更の動作確認は、Maestro の流れで行う（`.maestro/README.md`）。ここの「アプリを手で動かすとき」は、コードと Maestro の出力だけでは原因が分からない不具合（流れが落ちたとき・報告された不具合）を調べるときに使う。流れを書くときに要素の名前を見るのは `maestro hierarchy`（`.maestro/README.md` の「書き方」）。
 
 ## 準備（初回のみ）
 
@@ -13,7 +13,7 @@ Android CLI（`android` コマンド）の使い方。ふだん使うのは「�
 
 - Android の API・ライブラリを新しく使うとき、書き方に自信がないときは、記憶で書かずに `android docs search <キーワード>` で調べ、`android docs fetch <URL>` で本文を読む（非推奨になった API や移行ガイドを見落とさないため）
 
-## アプリを手で動かすとき（不具合の調査・流れを書く前）
+## アプリを手で動かすとき（不具合の調査）
 
 使うエミュレータ（`android emulator list` で確認。なければ `android emulator create` で作る）：
 - `Pixel_10`（API 36.1 = targetSdk）：最初に使う端末
