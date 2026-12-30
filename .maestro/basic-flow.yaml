@@ -10,6 +10,7 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
     visible: テンプレートから作成
     timeout: 20000
 - runFlow: common/close-in-app-message.yaml
+# 01-home で見るもの：ホームに「テンプレートから作成」の一覧が出ていて、お知らせや広告が重なっていない
 - takeScreenshot: 01-home
 
 # うちわを1つ作る：最初のテンプレート（左上）に名前を入れる。
@@ -20,11 +21,13 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
 - tapOn: 名前
 # inputText は ASCII だけを確実に打てるので、名前はローマ字にする
 - inputText: Taro
+# 02-name-dialog で見るもの：「名前を入力」のダイアログの入力欄に Taro が入っている
 - takeScreenshot: 02-name-dialog
 - tapOn: 決定
 - extendedWaitUntil:
     visible: 完成
     timeout: 15000
+# 03-edit で見るもの：編集画面のうちわに Taro が描かれている（Canvas に描くので assertVisible では確かめられない）
 - takeScreenshot: 03-edit
 
 # 保存する：デザインを保存 → 画像として保存（リワード広告のあと）
@@ -32,6 +35,7 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
 - extendedWaitUntil:
     visible: デザインを保存しました！
     timeout: 15000
+# 04-saved-design で見るもの：「デザインを保存しました！」と、作ったうちわの絵が出ている
 - takeScreenshot: 04-saved-design
 - tapOn: 画像として保存
 - tapOn: 保存する
@@ -50,6 +54,7 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
 - extendedWaitUntil:
     visible: 保存成功
     timeout: 15000
+# 05-save-success で見るもの：「保存成功」のダイアログの文言が切れずに出ていて、OK のボタンが隠れていない（「保存成功」の文言は直前で確かめ済み）
 - takeScreenshot: 05-save-success
 - tapOn: OK
 
@@ -63,4 +68,5 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
     visible: アプリ設定
     timeout: 10000
 - assertVisible: 触覚フィードバック
+# 06-settings で見るもの：設定の項目が重ならずに並んでいる（「触覚フィードバック」の文言は直前で確かめ済み）
 - takeScreenshot: 06-settings
