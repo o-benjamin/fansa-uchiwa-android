@@ -51,6 +51,14 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
     visible: 保存成功
     timeout: 15000
 - takeScreenshot: 05-save-success
+# うちわの材料のリンク欄は Remote Config の affiliate_materials があるときだけ出る。出ていたら、
+# ステマ規制と Amazon アソシエイトの規約で要る「PR」の表示とアソシエイトの表示文が一緒に出ているかを確かめる
+- runFlow:
+    when:
+      visible: うちわの材料をそろえる
+    commands:
+      - assertVisible: PR
+      - assertVisible: Amazonのアソシエイトとして.*
 - tapOn: OK
 
 # 設定画面を開く
