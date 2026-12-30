@@ -54,7 +54,7 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
 - extendedWaitUntil:
     visible: 保存成功
     timeout: 15000
-# 05-save-success で見るもの：「保存成功」のダイアログが出ている
+# 05-save-success で見るもの：「保存成功」のダイアログの文言が切れずに出ていて、OK のボタンが隠れていない（「保存成功」の文言は直前で確かめ済み）
 - takeScreenshot: 05-save-success
 - tapOn: OK
 
@@ -68,5 +68,5 @@ name: 基本の流れ（起動 → うちわを作る → 保存 → 設定）
     visible: アプリ設定
     timeout: 10000
 - assertVisible: 触覚フィードバック
-# 06-settings で見るもの：設定画面に「触覚フィードバック」などの項目が出ている
+# 06-settings で見るもの：設定の項目が重ならずに並んでいる（「触覚フィードバック」の文言は直前で確かめ済み）
 - takeScreenshot: 06-settings

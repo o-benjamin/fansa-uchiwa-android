@@ -2,8 +2,13 @@ appId: com.fansauchiwa
 name: アプリ内のお知らせが出ていたら閉じる
 # アプリ内のお知らせ（Firebase In-App Messaging、FIAM）が出ていたら閉じる部品。取得が遅れるとあとから出るので、
 # ホームで押す前に毎回呼ぶ（.maestro/README.md の「書き方」）。
-# id は FIAM のライブラリのレイアウトのもので、リポジトリにはない（firebase-inappmessaging-display 22.0.2 で確かめた。
-# Firebase BoM（gradle/libs.versions.toml の firebaseBom）を上げたら確かめ直す）。
+# id は FIAM のライブラリのレイアウトのもので、リポジトリにはない（firebase-inappmessaging-display 22.0.2 で確かめた）。
+# FIAM の版は Firebase BoM（gradle/libs.versions.toml の firebaseBom）で決まる。BoM を上げたら、次の手順で確かめ直す。
+#   1. ./gradlew :app:dependencies --configuration releaseRuntimeClasspath | grep inappmessaging-display で版を見る
+#   2. find ~/.gradle/caches -name 'firebase-inappmessaging-display-<版>.aar' で AAR を探し、
+#      unzip -p <AAR> 'res/layout*/*.xml' | grep -o -e 'id/collapse_button' -e 'id/card_root' | sort -u で両方出るかを見る
+#   3. 両方出たら、上の版の数字を直す。出なければ新しい版のレイアウトで閉じるボタンとカードの id を探し、下の id を直す
+# お知らせはキャンペーンが端末に当たったときしか出ないので、流れが通っても id が合っている証にはならない。
 # バナーの形式は使わない決まり（.agents/in-app-messaging.md の「アプリの中の作り」）なので扱わない。使うことになったら banner_root も閉じる
 ---
 # モーダル・画像の形式は × ボタン（collapse_button）で閉じる
