@@ -30,7 +30,7 @@
 - 今までにない出どころ（アイコン集・ライセンス）の素材を足したら、アプリの「設定 → 素材のライセンス」（`SettingsScreen.kt` のダイアログ）にも載せる（#287）
   - Apache 2.0 なら、`settings_license_message` の括弧に出どころの名前を足す
   - MIT のように著作権表示と許諾文を全文載せる決まりのライセンスなら、出どころごとに `settings_license_<出どころ>_intro`（前置き）と `settings_license_<出どころ>_notice`（原文のまま、`translatable="false"`）を足し、ダイアログに並べる
-  - 生成 AI の画像のように載せるライセンスがない出どころなら、出どころを1文で書いた `settings_license_<出どころ>` を足し、ダイアログに並べる（例：`settings_license_gemini`、#466）。Google の生成 AI の使用禁止ポリシーは生成物の出どころを偽ることを禁じているので、台帳にも「自作」と書かない
+  - 画像生成のサービス（今は Gemini）で作った画像を元にした素材のように、載せるライセンスがない出どころなら、出どころを1文で書いた `settings_license_<出どころ>` を足し、ダイアログに並べる（例：`settings_license_gemini`、#466）。台帳の出どころにもそのサービスの名前を書き、「自作」とは書かない（Google の生成 AI の使用禁止ポリシーは、生成物の出どころを偽ることを禁じている）。元の画像は `licenses/sources/` に置く。Claude がこのアプリのために SVG で直接描いたものは、今までどおり「自作」（`licenses/materials.md` の「出どころの確かめ方」）
 
 ## ステッカーの drawable の条件
 
