@@ -107,7 +107,7 @@ Google Fonts の表はフォント名の ABC 順に並べている（enum の並
 
 1色の VectorDrawable で、`app/src/main/res/drawable/` に入っている（`StickerAsset`、`ui/StickerAssets.kt`）。表は enum の ABC 順に並べている。「追加」が — のものは、台帳を作る前（v2.8.x 以前）から入っている。
 
-ライセンスの表示は、アプリの「設定 → 素材のライセンス」に載せている（Apache 2.0 は全文へのリンク、MIT は著作権表示と許諾文の全文）。出どころを足したら、この表示も同じ PR で直す。
+ライセンスの表示は、アプリの「設定 → 素材のライセンス」に載せている（Apache 2.0 は全文へのリンク、MIT は著作権表示と許諾文の全文、Gemini で生成したものは出どころの1文）。出どころを足したら、この表示も同じ PR で直す。
 
 出どころの確かめ方：
 
@@ -116,7 +116,15 @@ Google Fonts の表はフォント名の ABC 順に並べている（enum の並
   - Material Symbols：`@material-symbols/svg-400@0.47.5` の `rounded/<アイコン名>-fill.svg`。このパッケージは [marella/material-symbols](https://github.com/marella/material-symbols) による Google の Material Symbols の再配布で、パッケージも元の [google/material-design-icons](https://github.com/google/material-design-icons/blob/master/LICENSE) も Apache 2.0
   - どちらも座標を 24×24 に拡大縮小し、小数2桁に丸めて VectorDrawable にした。原本の SVG と数値が合わないのはこのため（形は変えていない）
 - それより前の分は取り込みの記録がない。ファイル名の形（`baseline_`／`round_`〜`_24` は Android Studio の Vector Asset が Material Icons から作る名前、`〜_24px`／`rounded_〜_24` は Material Symbols から作る名前）とアイコン名から出どころを判断した。`STAR`・`THUMB_UP`・`BRIGHTNESS_2`・`BRIGHTNESS_3`・`HEART` は、Material Icons の SVG と形の数値が一致することも確かめた（2026-10-04）
-- 「自作」は、このアプリのために生成 AI（Claude）が SVG で描き、VectorDrawable にしたもの。第三者の素材・作品を元にしていない。元の SVG はリポジトリになく、`app/src/main/res/drawable/` の XML が原本
+- 「自作」は、このアプリのために生成 AI（Claude）が SVG で直接描き（元にした画像はない）、VectorDrawable にしたもの。第三者の素材・作品を元にしていない。元の SVG はリポジトリになく、`app/src/main/res/drawable/` の XML が原本
+- 「Gemini で生成」は、オーナーが Gemini アプリ（Google AI Pro）で作った白黒の画像を、Claude が輪郭をなぞって SVG にし、24×24 に拡大縮小して VectorDrawable にしたもの。指の間の切れ込みは、白い縁取りで埋まらないように元の画像より少し太くした（`.agents/sticker-font-order.md` の「ステッカーの drawable の条件」）。元の画像は `licenses/sources/` に置いている（`FINGER_HEART` は `finger_heart_gemini.jpg`）。途中の SVG は置いておらず、形の原本は `app/src/main/res/drawable/` の XML
+  - 元の画像には、Google の署名つきの来歴情報（C2PA：Google の生成 AI で作ったこと・見えない透かし SynthID を入れたこと）が入っている。圧縮や書き出し直しをすると消えるので、手を加えずに置く
+  - プロンプトの文は残していない。文章だけで、第三者の絵は渡していない
+  - 2026-12-30 に次の規約を読み、アプリに入れてよいことを確かめた（読んだページと引用は #466）
+    - [Google 利用規約](https://policies.google.com/terms)（2026-07-30 発効）：生成したものの所有権を Google は主張しない。個人用・非商用に限る条文はない
+    - [生成 AI の使用禁止ポリシー](https://policies.google.com/terms/generative-ai/use-policy)の項目 4.5：生成物の出どころを偽ることの禁止。2027-01-05 からの改定版では、欺く意図があるかを問わない
+  - 「自作」は Claude がこのアプリのために SVG で直接描いたものに使う言葉なので、Gemini の生成物には使わない（形を Claude や人が考えて描いたと読めないように）。アプリの「設定 → 素材のライセンス」にも出どころを1文載せている
+  - 著作権（一般論で、法的な判断ではない）：日本では、人の創作的な寄与がない AI の生成物は著作物にならないことがある（文化庁「AIと著作権に関する考え方について」2024年）。ほかのアプリが似た形を使っても止められないことがある
 - SVG Silh は、サイトのフッターに CC0（パブリックドメイン）と明記された無料 SVG 素材集（画像の元は Pixabay）。個別の素材ページは特定できておらず、台帳はサイトの表記に基づく（2026-10-10）
 - Material Icons と Material Symbols の LICENSE（Apache 2.0）には著作権者の行がなく、NOTICE ファイルもない。表の「Google」は権利者の名前で、写さなければならない表示の文ではない
 
@@ -140,6 +148,7 @@ Google Fonts の表はフォント名の ABC 順に並べている（enum の並
 | `DIAMOND` | `sticker_diamond.xml` | Material Symbols（`diamond`） | Apache 2.0 | Google | v2.9.0（#287） |
 | `EMPHASIS_MARKS` | `sticker_emphasis_marks.xml` | 自作 | なし（このアプリ用に作成） | 表示の義務なし | v2.9.0（#287） |
 | `EYEGLASSES` | `rounded_eyeglasses_2_24.xml` | Material Symbols（`eyeglasses_2`、Rounded） | Apache 2.0 | Google | — |
+| `FINGER_HEART` | `sticker_finger_heart.xml` | Gemini で生成（Claude が輪郭をなぞって SVG にした） | なし（Google は生成物の所有権を主張しない） | 表示の義務なし（出どころは「素材のライセンス」に載せる） | v2.14.0（#466） |
 | `FLOWER` | `sticker_flower.xml` | Phosphor Icons（`flower`） | MIT | Copyright (c) 2023 Phosphor Icons | v2.9.0（#287） |
 | `GIFT` | `sticker_gift.xml` | Phosphor Icons（`gift`） | MIT | Copyright (c) 2023 Phosphor Icons | v2.9.0（#287） |
 | `HAND_PEACE` | `sticker_hand_peace.xml` | Phosphor Icons（`hand-peace`） | MIT | Copyright (c) 2023 Phosphor Icons | v2.9.0（#287） |

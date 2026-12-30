@@ -8,7 +8,7 @@ import com.fansauchiwa.R
  * 並びは GA4 の `select_edit_sticker` の選択回数の多い順（#300、2026-09-19〜10-16 の28日間）。
  * v2.9.0（10-05 公開）で足した18個（`licenses/materials.md` の「追加」が v2.9.0 のもの）は、28日のうち公開後の12日分の回数で並んでいる。
  * 12日分だけで並べても上位5個（バッジが付くもの）は変わらないので、そのままにした。次の並べ替えで28日分そろう。
- * `isNew = true` のステッカーは先頭に置き、順位の対象から外している。今の NEW はない（v2.9.0 の18個は #300 で外した）。
+ * `isNew = true` のステッカーは先頭に置き、順位の対象から外している。今の NEW は v2.14.0 で足した指ハート（#466。v2.16.0 で外す、#467）。
  * 並べ替えの手順と `isNew` の運用ルールは `.agents/sticker-font-order.md` を参照。
  * 出どころとライセンスは `licenses/materials.md` の「ステッカー」節。
  */
@@ -17,6 +17,7 @@ enum class StickerAsset(
     @DrawableRes val resId: Int,
     val isNew: Boolean = false
 ) {
+    FINGER_HEART("finger_heart", R.drawable.sticker_finger_heart, isNew = true),
     HEART_CUTE("heart_cute", R.drawable.sticker_heart_cute),
     AUTO_AWESOME("auto_awesome", R.drawable.round_auto_awesome_24),
     STAR_ROUNDED("star_rounded", R.drawable.round_star_24),
